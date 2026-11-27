@@ -27,3 +27,12 @@ export function Aviso({ tipo = 'error', children }) {
   const c = tipo === 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800'
   return <p className={`rounded-md border px-3 py-2 text-sm ${c}`}>{children}</p>
 }
+
+// Pantalla de carga única (misma en todas partes, para que no "salte" el contenido)
+export function Cargando() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center">
+      <span className="h-9 w-9 animate-spin rounded-full border-4 border-blue-900/20 border-t-rose-900" aria-label="Cargando" />
+    </div>
+  )
+}

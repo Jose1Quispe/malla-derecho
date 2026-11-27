@@ -3,11 +3,12 @@ import { AuthProvider, useAuth } from './auth/AuthContext'
 import Acceso from './pages/Acceso'
 import Perfil from './pages/Perfil'
 import Inicio from './pages/Inicio'
+import { Cargando } from './components/ui'
 
 // Solo deja pasar a quien inició sesión; si no, lo manda a /acceso
 function Protegida() {
   const { session, perfil, salir } = useAuth()
-  if (session === undefined) return <p className="p-8 text-slate-500">Cargando…</p>
+  if (session === undefined) return <Cargando />
   if (!session) return <Navigate to="/acceso" replace />
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
@@ -36,14 +37,14 @@ function Protegida() {
 
 function InicioRuta() {
   const { perfil } = useAuth()
-  if (perfil === undefined) return <p className="p-6 text-slate-500">Cargando…</p>
+  if (perfil === undefined) return <Cargando />
   if (!perfil) return <Navigate to="/perfil" replace /> // primero completar datos
   return <Inicio />
 }
 
 function PerfilRuta() {
   const { perfil } = useAuth()
-  if (perfil === undefined) return <p className="p-6 text-slate-500">Cargando…</p>
+  if (perfil === undefined) return <Cargando />
   return <Perfil key={perfil?.id ?? 'nuevo'} /> // se recarga cuando llega el perfil
 }
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Background, Controls, Handle, Position, ReactFlow } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { ANCHO, ALTO, SEP_X, SEP_Y, abre, estadoDe, posiciones } from '../lib/malla'
@@ -26,7 +26,7 @@ function NodoMateria({ data }) {
   return (
     <div
       style={{ width: ANCHO, height: ALTO, ...estilos }}
-      className={`relative flex overflow-hidden rounded-lg border-2 transition duration-150 hover:-translate-y-0.5 ${atenuado ? 'opacity-20' : ''} ${estado === 'bloqueada' ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+      className={`relative flex overflow-hidden rounded-lg border-2 transition-[opacity,transform] duration-200 hover:-translate-y-0.5 ${atenuado ? 'opacity-20' : ''} ${estado === 'bloqueada' ? 'cursor-not-allowed' : 'cursor-pointer'}`}
       title={m.requisitos.length ? `Requisitos: ${m.requisitos.join(', ')}` : 'Sin requisitos'}
     >
       <Handle type="target" position={Position.Left} className="!h-1 !w-1 !border-0 !bg-transparent" />
@@ -73,6 +73,10 @@ const nodeTypes = { materia: NodoMateria, titulo: NodoTitulo, columna: NodoColum
 
 export default function Malla({ materias, aprobadas, onClickMateria }) {
   const [hover, setHover] = useState(null)
+  const salida = useRef(null)
+  // Pequeña espera al salir de una tarjeta: al pasar a la vecina no se apaga/enciende toda la malla
+  const entrar = (id) => { clearTimeout(salida.current); setHover(id) }
+  const salir = () => { clearTimeout(salida.current); salida.current = setTimeout(() => setHover(null), 150) }
   const pos = useMemo(() => posiciones(materias), [materias])
 
   // Al pasar el mouse: la materia, sus requisitos y las que abre
@@ -84,22 +88,23 @@ export default function Malla({ materias, aprobadas, onClickMateria }) {
 
   const anios = [...new Set(materias.map((m) => m.anio))]
   const filas = (a) => materias.filter((m) => m.anio === a).length
-  const nodes = [
+  // width/height fijos: React Flow no tiene que volver a medir (ni ocultar) los nodos en cada cambio
+  const nodes = useMemo(() => [
     ...anios.map((a) => ({
-      id: `c${a}`, type: 'columna', zIndex: -1, selectable: false, draggable: false, focusable: false,
+      id: `c${a}`, type: 'columna', width: ANCHO + 28, height: 54 + filas(a) * (ALTO + SEP_Y) + 14, zIndex: -1, selectable: false, draggable: false, focusable: false,
       position: { x: (a - 1) * (ANCHO + SEP_X) - 14, y: -14 },
       data: { anio: a, alto: 54 + filas(a) * (ALTO + SEP_Y) + 14 },
     })),
     ...anios.map((a) => ({
-      id: `t${a}`, type: 'titulo', selectable: false, draggable: false,
+      id: `t${a}`, type: 'titulo', width: ANCHO, height: 30, selectable: false, draggable: false,
       position: { x: (a - 1) * (ANCHO + SEP_X), y: 0 }, data: { anio: a },
     })),
     ...materias.map((m) => ({
-      id: m.sigla, type: 'materia', position: pos[m.sigla], draggable: false,
+      id: m.sigla, type: 'materia', position: pos[m.sigla], draggable: false, width: ANCHO, height: ALTO,
       data: { m, estado: estadoDe(m, aprobadas), foco },
     })),
-  ]
-  const edges = materias.flatMap((m) => m.requisitos.map((r) => {
+  ], [materias, aprobadas, foco, pos]) // eslint-disable-line react-hooks/exhaustive-deps
+  const edges = useMemo(() => materias.flatMap((m) => m.requisitos.map((r) => {
     const activa = foco && (r === hover || m.sigla === hover)
     return {
       id: `${r}>${m.sigla}`, source: r, target: m.sigla, type: 'smoothstep',
@@ -112,19 +117,18 @@ export default function Malla({ materias, aprobadas, onClickMateria }) {
         opacity: foco && !activa ? 0.08 : aprobadas.has(r) ? 0.95 : 0.6,
       },
     }
-  }))
+  })), [materias, aprobadas, foco, hover])
 
   return (
     <div className="h-full w-full bg-white">
       <ReactFlow
-        colorMode="light"
         style={{ background: '#f8fafc' }}
         nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         nodesConnectable={false} fitView fitViewOptions={{ padding: 0.04 }} minZoom={0.2}
         proOptions={{ hideAttribution: true }}
         onNodeClick={(_, n) => n.type === 'materia' && onClickMateria(n.data.m, n.data.estado)}
-        onNodeMouseEnter={(_, n) => n.type === 'materia' && setHover(n.id)}
-        onNodeMouseLeave={() => setHover(null)}
+        onNodeMouseEnter={(_, n) => n.type === 'materia' && entrar(n.id)}
+        onNodeMouseLeave={salir}
       >
         <Background gap={22} size={1.5} color="#cbd5e1" bgColor="#f8fafc" />
         <Controls showInteractive={false} />

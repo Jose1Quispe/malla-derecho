@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { AREAS, PLAN, abre, materiasVisibles, puedeElegirArea, resumen } from '../lib/malla'
 import Malla from '../components/Malla'
 import { descargarPDF } from '../lib/pdf'
-import { Aviso, Boton } from '../components/ui'
+import { Aviso, Boton, Cargando } from '../components/ui'
 
 export default function Inicio() {
   const { user, perfil, guardarPerfil } = useAuth()
@@ -23,7 +23,7 @@ export default function Inicio() {
   const area = perfil.area_especialidad
   const materias = useMemo(() => materiasVisibles(area), [area])
 
-  if (!aprobadas) return <p className="p-6 text-slate-500">Cargando tu malla…</p>
+  if (!aprobadas) return <Cargando />
 
   const { total, hechos, pct } = resumen(materias, aprobadas)
   const disponibles = materias.filter((m) => !aprobadas.has(m.sigla) && m.requisitos.every((r) => aprobadas.has(r))).length
