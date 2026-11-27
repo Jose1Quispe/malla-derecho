@@ -43,7 +43,8 @@ aprobadas     (user_id, materia, fecha)                                -- PK (us
 5. ✅ **Malla interactiva** (colores por año; panel en azul y guindo; área al aprobar 1º-3º): columnas por año (5º solo con el área elegida); clic para marcar aprobada; al pasar el mouse se resaltan las materias que desbloquea.
 6. **API Express**: `GET /api/plan`, `GET/PUT /api/aprobadas`, `GET /api/progreso` (créditos, % de avance, materias disponibles).
 7. ✅ **PDF** (`app/src/lib/pdf.js`; página 1 malla, página 2 detalle por año): datos del estudiante, malla coloreada (A3 horizontal), lista de aprobadas y pendientes con créditos.
-8. **Despliegue** en Vercel.
+8. ✅ **Despliegue** en Vercel: https://malla-derecho.vercel.app (repo: github.com/Jose1Quispe/malla-derecho, Root Directory `app`).
+6. ⏸️ La API Express (fase 6) quedó mínima (`/api/plan`, `/api/salud`); la página habla directo con Supabase protegida por RLS.
 
 ## Pendiente de confirmar
 - En el documento, las áreas de 5º año dicen **47 créditos**, pero sus materias suman **52**. Por ahora se usan los créditos de cada materia.

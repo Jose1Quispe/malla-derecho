@@ -1,7 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Cliente para el navegador: usa la clave pública (anon). RLS protege los datos de cada estudiante.
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
-)
+// Valores PÚBLICOS (la clave publishable está hecha para ir en el navegador; RLS protege los datos).
+// Van en el código para no depender de las variables VITE_ de Vercel.
+const SUPABASE_URL = 'https://kfqbxjheazxlauakxdmh.supabase.co'
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_RFRitsQPhu_mGE_zq3KBpQ_7RAXydoH'
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
