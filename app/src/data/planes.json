@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "2017",
+    "nombre": "Plan de Estudios 2017",
+    "areas": {
+      "P": "Penal",
+      "C": "Privada",
+      "E": "Pública",
+      "I": "Internacional"
+    },
+    "materias": [
+      {
+        "sigla": "CJR-101",
+        "nombre": "TEORÍA GENERAL DEL DERECHO Y PLURALISMO JURÍDICO",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-102",
+        "nombre": "HISTORIA DEL DERECHO, DERECHO ROMANO E HISTORIA JURÍDICA DE BOLIVIA",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-103",
+        "nombre": "DERECHO CIVIL I: PERSONAS Y BIENES",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-104",
+        "nombre": "DERECHO PENAL I: PARTE GENERAL",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-105",
+        "nombre": "INTRODUCCIÓN A LA ECONOMÍA Y AL DERECHO ECONÓMICO",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-106",
+        "nombre": "TEORÍA POLÍTICA Y DEL ESTADO",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-107",
+        "nombre": "SOCIOLOGÍA GENERAL Y SOCIOLOGÍA JURÍDICA",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-108",
+        "nombre": "METODOLOGÍA DE LA INVESTIGACIÓN (TALLERES DE INVESTIGACIÓN Y COORDINACIÓN INTERDISCIPLINARIA)",
+        "anio": 1,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-109",
+        "nombre": "IDIOMA I",
+        "anio": 1,
+        "area": null,
+        "periodo": "S",
+        "horas": 120,
+        "horasExtra": 40,
+        "creditos": 4,
+        "requisitos": []
+      },
+      {
+        "sigla": "CJR-201",
+        "nombre": "DERECHO CIVIL II: OBLIGACIONES",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-103"
+        ]
+      },
+      {
+        "sigla": "CJR-202",
+        "nombre": "DERECHO PENAL II: PARTE ESPECIAL",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-104"
+        ]
+      },
+      {
+        "sigla": "CJR-203",
+        "nombre": "TEORÍA GENERAL DEL PROCESO Y ORGANIZACIÓN JUDICIAL",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-101"
+        ]
+      },
+      {
+        "sigla": "CJR-204",
+        "nombre": "DERECHO CONSTITUCIONAL",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-101",
+          "CJR-106"
+        ]
+      },
+      {
+        "sigla": "CJR-205",
+        "nombre": "DERECHO MINERO Y DE HIDROCARBUROS",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-101",
+          "CJR-106"
+        ]
+      },
+      {
+        "sigla": "CJR-206",
+        "nombre": "DERECHO INTERNACIONAL PÚBLICO",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-101",
+          "CJR-106"
+        ]
+      },
+      {
+        "sigla": "CJR-207",
+        "nombre": "DERECHO ECOLÓGICO Y DERECHO INTERNACIONAL DEL MEDIO AMBIENTE",
+        "anio": 2,
+        "area": null,
+        "periodo": "S",
+        "horas": 120,
+        "horasExtra": 40,
+        "creditos": 4,
+        "requisitos": [
+          "CJR-105",
+          "CJR-107"
+        ]
+      },
+      {
+        "sigla": "CJR-208",
+        "nombre": "METODOLOGÍA DE LA INVESTIGACIÓN JURÍDICA (TALLERES DE INVESTIGACIÓN Y COORDINACIÓN INTERDISCIPLINARIA)",
+        "anio": 2,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-108"
+        ]
+      },
+      {
+        "sigla": "CJR-209",
+        "nombre": "IDIOMA II",
+        "anio": 2,
+        "area": null,
+        "periodo": "S",
+        "horas": 120,
+        "horasExtra": 40,
+        "creditos": 4,
+        "requisitos": [
+          "CJR-109"
+        ]
+      },
+      {
+        "sigla": "CJR-301",
+        "nombre": "DERECHO CIVIL III: CONTRATOS",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-201"
+        ]
+      },
+      {
+        "sigla": "CJR-302",
+        "nombre": "CRIMINOLOGÍA",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-202"
+        ]
+      },
+      {
+        "sigla": "CJR-303",
+        "nombre": "DERECHO ADMINISTRATIVO",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-304",
+        "nombre": "DERECHOS DEL TRABAJO Y PROCESAL LABORAL",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-305",
+        "nombre": "DERECHO DE FAMILIA, NIÑO, NIÑA Y ADOLESCENTE Y SUS PROCEDIMIENTOS",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-203",
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-306",
+        "nombre": "DERECHO FINANCIERO, TRIBUTARIO Y ADUANERO",
+        "anio": 3,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-201",
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-307",
+        "nombre": "DERECHO AUTONÓMICO",
+        "anio": 3,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-308",
+        "nombre": "DERECHO PROCESAL CONSTITUCIONAL",
+        "anio": 3,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-203",
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-309",
+        "nombre": "DERECHO AGRARIO Y SUS PROCEDIMIENTOS",
+        "anio": 3,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-203"
+        ]
+      },
+      {
+        "sigla": "CJR-310",
+        "nombre": "DERECHO INFORMÁTICO",
+        "anio": 3,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-201",
+          "CJR-202"
+        ]
+      },
+      {
+        "sigla": "CJR-401",
+        "nombre": "DERECHO CIVIL IV: SUCESIONES",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-301"
+        ]
+      },
+      {
+        "sigla": "CJR-402",
+        "nombre": "DERECHO PROCESAL CIVIL Y PRÁCTICA FORENSE",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-203",
+          "CJR-301"
+        ]
+      },
+      {
+        "sigla": "CJR-403",
+        "nombre": "DERECHO PROCESAL PENAL Y PRÁCTICA FORENSE",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 240,
+        "horasExtra": 80,
+        "creditos": 8,
+        "requisitos": [
+          "CJR-203",
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-404",
+        "nombre": "DERECHO COMERCIAL, EMPRESARIAL Y CORPORATIVO",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-105",
+          "CJR-301"
+        ]
+      },
+      {
+        "sigla": "CJR-405",
+        "nombre": "FILOSOFÍA Y DEONTOLOGÍA JURÍDICAS",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-101",
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-406",
+        "nombre": "DERECHO INTERNACIONAL PRIVADO",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-206"
+        ]
+      },
+      {
+        "sigla": "CJR-407",
+        "nombre": "DERECHO DE LA SEGURIDAD SOCIAL Y SU PROCEDIMIENTO",
+        "anio": 4,
+        "area": null,
+        "periodo": "A",
+        "horas": 210,
+        "horasExtra": 70,
+        "creditos": 7,
+        "requisitos": [
+          "CJR-304"
+        ]
+      },
+      {
+        "sigla": "CJR-408",
+        "nombre": "DERECHO INTERNACIONAL DE LOS DERECHOS HUMANOS",
+        "anio": 4,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-204",
+          "CJR-206"
+        ]
+      },
+      {
+        "sigla": "CJR-409",
+        "nombre": "TALLER DE GRADO PARA LICENCIATURA I (ELECCIÓN DE MODALIDAD DE GRADUACIÓN Y AVANCE)",
+        "anio": 4,
+        "area": null,
+        "periodo": "S",
+        "horas": 90,
+        "horasExtra": 30,
+        "creditos": 3,
+        "requisitos": [
+          "CJR-208"
+        ]
+      },
+      {
+        "sigla": "CJR-410",
+        "nombre": "PASANTÍA I",
+        "anio": 4,
+        "area": null,
+        "periodo": "S",
+        "horas": 60,
+        "horasExtra": 20,
+        "creditos": 2,
+        "requisitos": [
+          "CJR-208"
+        ]
+      },
+      {
+        "sigla": "CJR-501-P",
+        "nombre": "TEORÍA DEL DELITO",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-502-P",
+        "nombre": "MEDICINA LEGAL",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-503-P",
+        "nombre": "CRIMINALÍSTICA Y VICTIMOLOGÍA",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-504-P",
+        "nombre": "PSIQUIATRÍA FORENSE",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-505-P",
+        "nombre": "DERECHO PENITENCIARIO",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302",
+          "CJR-403"
+        ]
+      },
+      {
+        "sigla": "CJR-506-P",
+        "nombre": "AUTORÍA Y PARTICIPACIÓN CRIMINAL",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-507-P",
+        "nombre": "DERECHO PENAL ECONÓMICO",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-105",
+          "CJR-302"
+        ]
+      },
+      {
+        "sigla": "CJR-508-P",
+        "nombre": "DERECHO INTERNACIONAL PENAL",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-406",
+          "CJR-408"
+        ]
+      },
+      {
+        "sigla": "CJR-509-P",
+        "nombre": "TALLER DE GRADO PARA LICENCIATURA II (S/G MODALIDAD)",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-409"
+        ]
+      },
+      {
+        "sigla": "CJR-510-P",
+        "nombre": "TALLER DE GRADO PARA ESPECIALIDAD",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-509-P"
+        ]
+      },
+      {
+        "sigla": "CJR-511-P",
+        "nombre": "PASANTÍA II",
+        "anio": 5,
+        "area": "P",
+        "periodo": "A",
+        "horas": 40,
+        "horasExtra": 40,
+        "creditos": 2,
+        "requisitos": [
+          "CJR-410"
+        ]
+      },
+      {
+        "sigla": "CJR-501-C",
+        "nombre": "DERECHO PRIVADO COMPARADO",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-401"
+        ]
+      },
+      {
+        "sigla": "CJR-502-C",
+        "nombre": "DERECHO NOTARIAL Y REGISTRAL",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-303",
+          "CJR-404"
+        ]
+      },
+      {
+        "sigla": "CJR-503-C",
+        "nombre": "PROPIEDAD INTELECTUAL, PATENTES Y PRIVILEGIOS INDUSTRIALES",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-301",
+          "CJR-404"
+        ]
+      },
+      {
+        "sigla": "CJR-504-C",
+        "nombre": "CONTRATOS MODERNOS E INNOMINADOS",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-301",
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-505-C",
+        "nombre": "DERECHO DE SEGUROS, BANCA Y VALORES",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-301",
+          "CJR-404"
+        ]
+      },
+      {
+        "sigla": "CJR-506-C",
+        "nombre": "EJERCICIO, PROTECCIÓN Y EXTINCIÓN DE LOS DERECHOS",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-401",
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-507-C",
+        "nombre": "MEDIOS ALTERNATIVOS DE SOLUCIÓN DE CONTROVERSIAS",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-508-C",
+        "nombre": "DERECHO DE DAÑOS",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-301",
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-509-C",
+        "nombre": "TALLER DE GRADO PARA LICENCIATURA II (S/G MODALIDAD)",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-409"
+        ]
+      },
+      {
+        "sigla": "CJR-510-C",
+        "nombre": "TALLER DE GRADO PARA ESPECIALIDAD",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-509-C"
+        ]
+      },
+      {
+        "sigla": "CJR-511-C",
+        "nombre": "PASANTÍA II",
+        "anio": 5,
+        "area": "C",
+        "periodo": "A",
+        "horas": 40,
+        "horasExtra": 40,
+        "creditos": 2,
+        "requisitos": [
+          "CJR-410"
+        ]
+      },
+      {
+        "sigla": "CJR-501-E",
+        "nombre": "DERECHO REGULATORIO",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-404",
+          "CJR-407"
+        ]
+      },
+      {
+        "sigla": "CJR-502-E",
+        "nombre": "DERECHO ELECTORAL, PARLAMENTARIO Y SUS PROCEDIMIENTOS",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-204"
+        ]
+      },
+      {
+        "sigla": "CJR-503-E",
+        "nombre": "MÉTODOS ALTERNATIVOS DE SOLUCIÓN DE CONTROVERSIAS",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-504-E",
+        "nombre": "DERECHO PROCESAL ADMINISTRATIVO",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-303",
+          "CJR-402"
+        ]
+      },
+      {
+        "sigla": "CJR-505-E",
+        "nombre": "DERECHO ECONÓMICO",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-404"
+        ]
+      },
+      {
+        "sigla": "CJR-506-E",
+        "nombre": "INTERPRETACIÓN Y ARGUMENTACIÓN JURÍDICA",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-405"
+        ]
+      },
+      {
+        "sigla": "CJR-507-E",
+        "nombre": "DERECHO JURISPRUDENCIAL CONSTITUCIONAL Y COMPARADO",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-308"
+        ]
+      },
+      {
+        "sigla": "CJR-508-E",
+        "nombre": "DERECHO DE LA COMPETENCIA",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-404"
+        ]
+      },
+      {
+        "sigla": "CJR-509-E",
+        "nombre": "TALLER DE GRADO PARA LICENCIATURA II (S/G MODALIDAD)",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-409"
+        ]
+      },
+      {
+        "sigla": "CJR-510-E",
+        "nombre": "TALLER DE GRADO PARA ESPECIALIDAD",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-509-E"
+        ]
+      },
+      {
+        "sigla": "CJR-511-E",
+        "nombre": "PASANTÍA II",
+        "anio": 5,
+        "area": "E",
+        "periodo": "A",
+        "horas": 40,
+        "horasExtra": 40,
+        "creditos": 2,
+        "requisitos": [
+          "CJR-410"
+        ]
+      },
+      {
+        "sigla": "CJR-501-I",
+        "nombre": "CONTRATOS Y CONVENIOS INTERNACIONALES",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-301",
+          "CJR-406"
+        ]
+      },
+      {
+        "sigla": "CJR-502-I",
+        "nombre": "DERECHO DIPLOMÁTICO Y CONSULAR",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-204",
+          "CJR-206"
+        ]
+      },
+      {
+        "sigla": "CJR-503-I",
+        "nombre": "DERECHO ECONÓMICO INTERNACIONAL Y DE LAS INVERSIONES EXTRANJERAS",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-406"
+        ]
+      },
+      {
+        "sigla": "CJR-504-I",
+        "nombre": "DERECHO MARÍTIMO Y DE AGUAS INTERNACIONALES",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-206"
+        ]
+      },
+      {
+        "sigla": "CJR-505-I",
+        "nombre": "SOLUCIÓN DE CONTROVERSIAS INTERNACIONALES",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-408"
+        ]
+      },
+      {
+        "sigla": "CJR-506-I",
+        "nombre": "DERECHO DE LOS ORGANISMOS INTERNACIONALES",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-408"
+        ]
+      },
+      {
+        "sigla": "CJR-507-I",
+        "nombre": "DERECHO PROCESAL INTERNACIONAL",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-408"
+        ]
+      },
+      {
+        "sigla": "CJR-508-I",
+        "nombre": "DERECHO DE LA INTEGRACIÓN Y COMUNITARIO",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-406"
+        ]
+      },
+      {
+        "sigla": "CJR-509-I",
+        "nombre": "TALLER DE GRADO PARA LICENCIATURA II (S/G MODALIDAD)",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-409"
+        ]
+      },
+      {
+        "sigla": "CJR-510-I",
+        "nombre": "TALLER DE GRADO PARA ESPECIALIDAD",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 80,
+        "horasExtra": 120,
+        "creditos": 5,
+        "requisitos": [
+          "CJR-509-I"
+        ]
+      },
+      {
+        "sigla": "CJR-511-I",
+        "nombre": "PASANTÍA II",
+        "anio": 5,
+        "area": "I",
+        "periodo": "A",
+        "horas": 40,
+        "horasExtra": 40,
+        "creditos": 2,
+        "requisitos": [
+          "CJR-410"
+        ]
+      }
+    ]
+  }
+]
