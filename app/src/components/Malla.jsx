@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Background, Controls, Handle, Position, ReactFlow } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { ANCHO, ALTO, SEP_X, SEP_Y, abre, estadoDe, posiciones } from '../lib/malla'
+import { ANCHO, ALTO, SEP_X, SEP_Y, abre, cumplidosDe, estadoDe, posiciones } from '../lib/malla'
 
 // Un color por año, como en las mallas impresas
 export const COLOR_ANIO = {
@@ -11,43 +11,47 @@ export const COLOR_ANIO = {
   4: { nombre: '4º año', fuerte: '#db2777', suave: '#fce7f3', fondo: 'rgba(244,114,182,0.10)' },
   5: { nombre: '5º año · Especialidad', fuerte: '#0d9488', suave: '#ccfbf1', fondo: 'rgba(45,212,191,0.10)' },
 }
-const VERDE = '#059669'
+// Colores de estado (los mismos se usan en la leyenda y en el PDF)
+export const ESTADOS = {
+  aprobada:   { texto: 'Aprobada',   fuerte: '#059669', fondo: '#ecfdf5', letra: '#064e3b', etiqueta: '✓ APROBADA' },
+  disponible: { texto: 'Abierta',    fuerte: '#2563eb', fondo: '#eff6ff', letra: '#0f172a', etiqueta: 'ABIERTA' },
+  parcial:    { texto: 'Falta un requisito', fuerte: '#d97706', fondo: '#fffbeb', letra: '#78350f' },
+  bloqueada:  { texto: 'Bloqueada',  fuerte: '#9ca3af', fondo: '#e5e7eb', letra: '#6b7280', etiqueta: '🔒' },
+}
+const VERDE = ESTADOS.aprobada.fuerte
 
 function NodoMateria({ data }) {
-  const { m, estado, foco } = data
-  const c = COLOR_ANIO[m.anio]
+  const { m, estado, foco, cumplidos } = data
+  const e = ESTADOS[estado]
   const atenuado = foco && !foco.has(m.sigla)
-  const estilos = {
-    aprobada: { background: '#ecfdf5', borderColor: VERDE, color: '#064e3b' },
-    disponible: { background: '#ffffff', borderColor: c.fuerte, color: '#0f172a', boxShadow: `0 4px 14px -4px ${c.fuerte}66` },
-    bloqueada: { background: '#e5e7eb', borderColor: '#9ca3af', color: '#6b7280', borderStyle: 'dashed' },
-  }[estado]
+  const etiqueta = estado === 'parcial' ? `${cumplidos}/${m.requisitos.length} REQ.` : e.etiqueta
 
   return (
     <div
-      style={{ width: ANCHO, height: ALTO, ...estilos }}
-      className={`relative flex overflow-hidden rounded-lg border-2 transition-[opacity,transform] duration-200 hover:-translate-y-0.5 ${atenuado ? 'opacity-20' : ''} ${estado === 'bloqueada' ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+      style={{
+        width: ANCHO, height: ALTO, background: e.fondo, borderColor: e.fuerte, color: e.letra,
+        borderStyle: estado === 'bloqueada' || estado === 'parcial' ? 'dashed' : 'solid',
+        boxShadow: estado === 'disponible' ? '0 0 0 3px #bfdbfe, 0 6px 16px -6px #2563eb' : undefined,
+      }}
+      className={`relative flex overflow-hidden rounded-lg border-2 transition-[opacity,transform] duration-200 hover:-translate-y-0.5 ${atenuado ? 'opacity-20' : ''} ${estado === 'bloqueada' || estado === 'parcial' ? 'cursor-not-allowed' : 'cursor-pointer'}`}
       title={m.requisitos.length ? `Requisitos: ${m.requisitos.join(', ')}` : 'Sin requisitos'}
     >
       <Handle type="target" position={Position.Left} className="!h-1 !w-1 !border-0 !bg-transparent" />
-      {/* franja de color del año */}
-      <div style={{ background: estado === 'aprobada' ? VERDE : estado === 'bloqueada' ? '#9ca3af' : c.fuerte }} className="w-1.5 shrink-0" />
+      {/* franja del color del año (identifica a qué año pertenece) */}
+      <div style={{ background: COLOR_ANIO[m.anio].fuerte, opacity: estado === 'bloqueada' ? 0.35 : 1 }} className="w-1.5 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col justify-between px-2.5 py-1.5">
-        <div className="flex items-center justify-between gap-2 text-[11px]">
-          <span
-            style={{ background: estado === 'bloqueada' ? '#d1d5db' : estado === 'aprobada' ? '#d1fae5' : c.suave, color: estado === 'bloqueada' ? '#4b5563' : estado === 'aprobada' ? '#065f46' : c.fuerte }}
-            className="rounded px-1.5 py-0.5 font-bold"
-          >
-            {m.sigla}
-          </span>
-          <span className="font-medium opacity-80">{m.creditos} cr · {m.periodo === 'S' ? 'Sem.' : 'Anual'}</span>
+        <div className="flex items-center gap-1.5 text-[11px]">
+          <span style={{ background: e.fuerte }} className="rounded px-1.5 py-0.5 font-bold text-white">{m.sigla}</span>
+          <span className="font-medium opacity-75">{m.creditos} cr · {m.periodo === 'S' ? 'Sem.' : 'Anual'}</span>
         </div>
         <p className="line-clamp-2 text-[12.5px] font-semibold leading-tight">{m.nombre}</p>
       </div>
-      {estado === 'aprobada' && (
-        <span className="absolute -right-0 -top-0 grid h-5 w-5 place-items-center rounded-bl-lg bg-emerald-600 text-[11px] font-bold text-white">✓</span>
+      {etiqueta && (
+        <span style={{ background: estado === 'bloqueada' ? 'transparent' : e.fuerte }}
+          className="absolute right-0 top-0 rounded-bl-lg px-1.5 py-0.5 text-[9.5px] font-extrabold tracking-wide text-white">
+          {etiqueta}
+        </span>
       )}
-      {estado === 'bloqueada' && <span className="absolute right-1 top-0.5 text-[11px]">🔒</span>}
       <Handle type="source" position={Position.Right} className="!h-1 !w-1 !border-0 !bg-transparent" />
     </div>
   )
@@ -101,7 +105,7 @@ export default function Malla({ materias, aprobadas, onClickMateria }) {
     })),
     ...materias.map((m) => ({
       id: m.sigla, type: 'materia', position: pos[m.sigla], draggable: false, width: ANCHO, height: ALTO,
-      data: { m, estado: estadoDe(m, aprobadas), foco },
+      data: { m, estado: estadoDe(m, aprobadas), cumplidos: cumplidosDe(m, aprobadas), foco },
     })),
   ], [materias, aprobadas, foco, pos]) // eslint-disable-line react-hooks/exhaustive-deps
   const edges = useMemo(() => materias.flatMap((m) => m.requisitos.map((r) => {
@@ -111,7 +115,9 @@ export default function Malla({ materias, aprobadas, onClickMateria }) {
       animated: !!activa,
       style: {
         // verde = requisito ya cumplido; gris = todavía no se abrió
-        stroke: activa ? '#0f172a' : aprobadas.has(r) ? VERDE : '#9ca3af',
+        // verde: requisito cumplido y la materia ya se abrió; ámbar: cumplido pero aún falta otro requisito
+        stroke: activa ? '#0f172a' : !aprobadas.has(r) ? '#9ca3af'
+          : estadoDe(m, aprobadas) === 'parcial' ? ESTADOS.parcial.fuerte : VERDE,
         strokeWidth: activa ? 2.5 : aprobadas.has(r) ? 1.8 : 1.2,
         strokeDasharray: !activa && !aprobadas.has(r) ? '4 3' : undefined,
         opacity: foco && !activa ? 0.08 : aprobadas.has(r) ? 0.95 : 0.6,

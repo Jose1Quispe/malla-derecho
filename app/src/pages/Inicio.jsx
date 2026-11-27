@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
-import { AREAS, PLAN, abre, materiasVisibles, puedeElegirArea, resumen } from '../lib/malla'
-import Malla from '../components/Malla'
+import { AREAS, PLAN, abre, estadoDe, materiasVisibles, puedeElegirArea, resumen } from '../lib/malla'
+import Malla, { ESTADOS } from '../components/Malla'
 import { descargarPDF } from '../lib/pdf'
 import { Aviso, Boton, Cargando } from '../components/ui'
 
@@ -26,12 +26,13 @@ export default function Inicio() {
   if (!aprobadas) return <Cargando />
 
   const { total, hechos, pct } = resumen(materias, aprobadas)
-  const disponibles = materias.filter((m) => !aprobadas.has(m.sigla) && m.requisitos.every((r) => aprobadas.has(r))).length
+  const cuenta = (e) => materias.filter((m) => estadoDe(m, aprobadas) === e).length
+  const disponibles = cuenta('disponible')
 
   async function alternar(m, estado) {
     setError('')
-    if (estado === 'bloqueada')
-      return setError(`${m.sigla} está bloqueada. Primero aprueba: ${m.requisitos.filter((r) => !aprobadas.has(r)).join(', ')}.`)
+    if (estado === 'bloqueada' || estado === 'parcial')
+      return setError(`${m.sigla} todavía no está abierta. Te falta aprobar: ${m.requisitos.filter((r) => !aprobadas.has(r)).join(', ')}.`)
     const nuevo = new Set(aprobadas)
     if (estado === 'aprobada') {
       const dependientes = abre(m.sigla, PLAN.materias).filter((s) => aprobadas.has(s))
@@ -76,12 +77,16 @@ export default function Inicio() {
           <p className="mt-1 text-xs text-blue-100">{hechos} de {total} créditos</p>
         </div>
         <Dato color="from-blue-900 to-blue-950" valor={aprobadas.size} texto="aprobadas" />
-        <Dato color="from-blue-700 to-blue-900" valor={disponibles} texto="disponibles" />
-        <Dato color="from-rose-800 to-rose-950" valor={materias.length - aprobadas.size - disponibles} texto="bloqueadas" />
+        <Dato color="from-blue-700 to-blue-900" valor={disponibles} texto="abiertas" />
+        <Dato color="from-rose-800 to-rose-950" valor={cuenta('parcial') + cuenta('bloqueada')} texto="por abrir" />
         <ul className="flex flex-wrap gap-3 text-xs font-medium text-slate-600">
-          <li className="flex items-center gap-1.5"><span className="grid h-4 w-4 place-items-center rounded bg-emerald-600 text-[9px] text-white">✓</span>Aprobada</li>
-          <li className="flex items-center gap-1.5"><span className="h-4 w-4 rounded border-2 border-blue-800 bg-white shadow" />Disponible</li>
-          <li className="flex items-center gap-1.5"><span className="h-4 w-4 rounded border-2 border-slate-300 bg-slate-50" />Bloqueada</li>
+          {Object.entries(ESTADOS).map(([k, e]) => (
+            <li key={k} className="flex items-center gap-1.5">
+              <span style={{ background: e.fondo, borderColor: e.fuerte, borderStyle: k === 'parcial' || k === 'bloqueada' ? 'dashed' : 'solid' }}
+                className="h-4 w-4 rounded border-2" />
+              {e.texto}
+            </li>
+          ))}
         </ul>
         {!area && (
           puedeElegirArea(aprobadas) ? (

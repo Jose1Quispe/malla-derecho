@@ -8,7 +8,8 @@ const GUINDO = [136, 19, 55]   // rose-900
 const DORADO = [251, 191, 36]  // amber-400
 const VERDE = [5, 150, 105]
 const GRIS = [148, 163, 184]
-const AZUL_DISP = [29, 78, 216]
+const AZUL_DISP = [37, 99, 235]
+const AMBAR = [217, 119, 6]
 const NOMBRE_ANIO = ['1º año', '2º año', '3º año', '4º año', '5º año · Especialidad']
 
 // Toma una "foto" de toda la malla (no solo lo visible en pantalla)
@@ -76,7 +77,7 @@ export async function descargarPDF({ perfil, email, materias, aprobadas }) {
   if (pct) { doc.setFillColor(...GUINDO); doc.roundedRect(W - M - 120, 42.5, 120 * pct / 100, 4, 2, 2, 'F') }
 
   // leyenda
-  const leyenda = [[VERDE, 'Aprobada'], [AZUL_DISP, 'Disponible para cursar'], [GRIS, 'Bloqueada (faltan requisitos)']]
+  const leyenda = [[VERDE, 'Aprobada'], [AZUL_DISP, 'Abierta (puedes tomarla)'], [AMBAR, 'Falta un requisito'], [GRIS, 'Bloqueada']]
   x = M
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9)
   for (const [c, t] of leyenda) {
@@ -108,14 +109,14 @@ export async function descargarPDF({ perfil, email, materias, aprobadas }) {
     y += 9
     for (const m of delAnio) {
       const est = estadoDe(m, aprobadas)
-      const c = est === 'aprobada' ? VERDE : est === 'disponible' ? AZUL_DISP : GRIS
+      const c = est === 'aprobada' ? VERDE : est === 'disponible' ? AZUL_DISP : est === 'parcial' ? AMBAR : GRIS
       doc.setFillColor(...c); doc.rect(cx, y - 3.2, 1.6, 11, 'F')
       doc.setTextColor(...(est === 'bloqueada' ? [100, 116, 139] : [15, 23, 42]))
       doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5)
       doc.text(m.sigla, cx + 3.5, y)
       doc.setFont('helvetica', 'normal')
       doc.setTextColor(...c)
-      doc.text(est === 'aprobada' ? 'APROBADA' : est === 'disponible' ? 'DISPONIBLE' : 'BLOQUEADA', cx + colW, y, { align: 'right' })
+      doc.text(est === 'aprobada' ? 'APROBADA' : est === 'disponible' ? 'ABIERTA' : est === 'parcial' ? FALTA  : 'BLOQUEADA', cx + colW, y, { align: 'right' })
       doc.setTextColor(51, 65, 85); doc.setFontSize(8)
       const lineas = doc.splitTextToSize(m.nombre, colW - 6).slice(0, 2)
       doc.text(lineas, cx + 3.5, y + 3.8)

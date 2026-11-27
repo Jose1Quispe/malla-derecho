@@ -8,11 +8,16 @@ export function materiasVisibles(area) {
   return PLAN.materias.filter((m) => !m.area || m.area === area)
 }
 
-// estado: 'aprobada' | 'disponible' | 'bloqueada'
+// estado: 'aprobada' | 'disponible' (abierta: todos los requisitos cumplidos)
+//       | 'parcial' (cumple algunos requisitos, no todos) | 'bloqueada' (ninguno)
 export function estadoDe(m, aprobadas) {
   if (aprobadas.has(m.sigla)) return 'aprobada'
-  return m.requisitos.every((r) => aprobadas.has(r)) ? 'disponible' : 'bloqueada'
+  const cumplidos = cumplidosDe(m, aprobadas)
+  if (cumplidos === m.requisitos.length) return 'disponible'
+  return cumplidos > 0 ? 'parcial' : 'bloqueada'
 }
+
+export const cumplidosDe = (m, aprobadas) => m.requisitos.filter((r) => aprobadas.has(r)).length
 
 // Materias que dependen directamente de `sigla` (las que "abre")
 export function abre(sigla, materias) {
